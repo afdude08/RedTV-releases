@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RedTV: YouTube on your Windows PC</title>
+<meta name="description" content="RedTV is a free Windows app for watching YouTube without ads. See what it looks like, what it does, and how it keeps your account safe.">
+<meta property="og:title" content="RedTV: YouTube on your Windows PC">
+<meta property="og:description" content="A free Windows app for watching YouTube without ads.">
+<meta property="og:image" content="https://afdude08.github.io/RedTV-releases/assets/video.jpg">
+<link rel="icon" href="assets/logo.png">
+<style>
+  :root {
+    --bg: #141417; --panel: #1c1c21; --panel-2: #232329; --line: #2c2c33;
+    --text: #ececf1; --muted: #a8a8b3; --accent: #1fb5bf; --red: #e8161e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  a { color: var(--accent); }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { position: sticky; top: 0; z-index: 5; background: rgba(20,20,23,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+  header.top img { width: 30px; height: 30px; }
+  .brand { font-weight: 700; font-size: 20px; color: var(--text); text-decoration: none; }
+  .brand span { color: var(--red); }
+  nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--text); }
+
+  .hero { text-align: center; padding: 64px 0 28px; }
+  .hero .logo { width: 104px; height: 104px; margin: 0 auto 18px; }
+  .hero h1 { font-size: 48px; line-height: 1.1; margin: 0 0 12px; }
+  .hero h1 span { color: var(--red); }
+  .hero p.lead { font-size: 20px; color: var(--muted); margin: 0 auto 28px; max-width: 640px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #062a2d; font-weight: 700; font-size: 18px;
+         padding: 14px 28px; border-radius: 999px; text-decoration: none; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn svg { width: 20px; height: 20px; }
+  .small { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .shot { border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+  .hero .shot { margin: 40px auto 0; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 32px; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 32px; font-size: 18px; }
+
+  .tour { display: grid; gap: 56px; }
+  .tour .row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; align-items: center; }
+  .tour .row:nth-child(even) { grid-template-columns: 1fr 1.6fr; }
+  .tour .row:nth-child(even) .pic { order: 2; }
+  .tour h3 { font-size: 22px; margin: 0 0 8px; }
+  .tour p { color: var(--muted); margin: 0; }
+  .pic a { display: block; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .safe { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .safe .card h3::before { content: "✓"; color: var(--accent); font-weight: 700; margin-right: 8px; }
+  code { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: 14px; }
+
+  ol.steps { margin: 0; padding-left: 22px; }
+  ol.steps li { margin: 0 0 10px; }
+  .startup { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+  .startup img { border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.5); margin: 0 auto; }
+
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 0 0 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 0 0 8px; }
+
+  @media (max-width: 860px) {
+    nav { display: none; }
+    .hero h1 { font-size: 36px; }
+    .tour .row, .tour .row:nth-child(even), .startup { grid-template-columns: 1fr; }
+    .tour .row:nth-child(even) .pic { order: 0; }
+    .features, .safe { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="assets/logo.png" alt="">
+    <a class="brand" href="#">Red<span>TV</span></a>
+    <nav>
+      <a href="#tour">Tour</a>
+      <a href="#features">Features</a>
+      <a href="#safe">Is it safe?</a>
+      <a href="#install">Install</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <img class="logo" src="assets/logo.png" alt="The RedTV logo: a red TV with a white R">
+    <h1>Red<span>TV</span></h1>
+    <p class="lead">YouTube on your Windows PC, in its own app, without the ads. Free.</p>
+    <a class="btn" href="https://github.com/afdude08/RedTV-releases/releases/latest">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+      Download for Windows
+    </a>
+    <p class="small">For 64-bit Windows 10 and 11. Updates itself.</p>
+    <a href="assets/video.jpg"><img class="shot" src="assets/video.jpg" alt="RedTV playing a video: the video fills its space, with the title, channel, buttons and description underneath"></a>
+  </div>
+
+  <section id="tour">
+    <div class="wrap">
+      <h2>A look around</h2>
+      <p class="sub">Real screenshots of RedTV. Click any of them to see it full size.</p>
+      <div class="tour">
+        <div class="row">
+          <div class="pic"><a href="assets/upnext.jpg"><img class="shot" src="assets/upnext.jpg" alt="The video page with the Up next column open beside the video"></a></div>
+          <div><h3>Up next, when you want it</h3><p>The video gets the room. Click <b>Up next</b> for a column of videos to watch next, and close it again with its X. Comments open in the same place.</p></div>
+        </div>
+        <div class="row">
+          <div class="pic"><a href="assets/controls.jpg"><img class="shot" src="assets/controls.jpg" alt="The player's controls with the most-replayed wave and a preview picture above the seek bar"></a></div>
+          <div><h3>See the best parts</h3><p>Move the mouse onto the seek bar and a wave shows the parts people watch again, with a preview picture of wherever you point. The controls tuck away while you watch.</p></div>
+        </div>
+        <div class="row">
+          <div class="pic"><a href="assets/comments.jpg"><img class="shot" src="assets/comments.jpg" alt="Comments open beside the video"></a></div>
+          <div><h3>Comments and live chat</h3><p>Read the comments, top or newest first, or follow a live stream's chat, right beside the video.</p></div>
+        </div>
+        <div class="row">
+          <div class="pic"><a href="assets/search.jpg"><img class="shot" src="assets/search.jpg" alt="Search results in RedTV"></a></div>
+          <div><h3>Search, or paste a link</h3><p>Search YouTube with filters for length, upload date and order. Someone sent you a YouTube link? Paste it into the search bar, or press Ctrl+V anywhere in RedTV, and it opens.</p></div>
+        </div>
+        <div class="row">
+          <div class="pic"><a href="assets/channel.jpg"><img class="shot" src="assets/channel.jpg" alt="A channel's page in RedTV"></a></div>
+          <div><h3>Channels and playlists</h3><p>Every channel's videos, playlists and full description. Subscribe, and get a heads-up when a channel you follow posts something new.</p></div>
+        </div>
+        <div class="row">
+          <div class="pic"><a href="assets/music.jpg"><img class="shot" src="assets/music.jpg" alt="The Music page in RedTV"></a></div>
+          <div><h3>Your YouTube, all in one place</h3><p>Home, Subscriptions, History, your Playlists, Trending, Music, Gaming and News, in the menu on the left.</p></div>
+        </div>
+        <div class="row">
+          <div class="pic"><a href="assets/settings.jpg"><img class="shot" src="assets/settings.jpg" alt="RedTV's settings"></a></div>
+          <div><h3>Made to suit you</h3><p>Turn things on and off in Settings: sponsor skipping, Hide Shorts, captions, playing the next video by itself, where downloads go, and more.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <p class="sub">Everything you'd expect from YouTube, plus a few things it doesn't do.</p>
+      <div class="features">
+        <div class="card"><h3>No ads</h3><p>Videos just play.</p></div>
+        <div class="card"><h3>Skips sponsor segments</h3><p>With SponsorBlock, the "this video is sponsored by" parts are skipped and marked on the seek bar. You choose which kinds.</p></div>
+        <div class="card"><h3>Dislike counts are back</h3><p>See the estimated dislikes, from Return YouTube Dislike.</p></div>
+        <div class="card"><h3>Up to 4K</h3><p>Pick the quality yourself, or let RedTV choose for your connection.</p></div>
+        <div class="card"><h3>Downloads</h3><p>Save any video, in any quality up to 4K, or just its sound.</p></div>
+        <div class="card"><h3>Full screen and mini player</h3><p>Fill the screen, or keep a small video on top in the corner while you do other things.</p></div>
+        <div class="card"><h3>Chapters and captions</h3><p>Chapters on the seek bar, captions in any language YouTube offers, and translated ones too.</p></div>
+        <div class="card"><h3>Sleep timer and sound only</h3><p>Stop playing after a while, or turn the picture off and just listen.</p></div>
+        <div class="card"><h3>Your account</h3><p>Your subscriptions, history and playlists. Like, subscribe, save to Watch Later, switch between accounts.</p></div>
+        <div class="card"><h3>Phone as a remote</h3><p>Pick videos in the YouTube app on your phone and play them in RedTV. (Off until you turn it on.)</p></div>
+        <div class="card"><h3>Hide Shorts</h3><p>Leave Shorts out of Home, Subscriptions, search and channels if you'd rather not see them.</p></div>
+        <div class="card"><h3>Updates itself</h3><p>RedTV checks for a new version each time it opens, installs it, and tells you what changed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="safe">
+    <div class="wrap">
+      <h2>Is it safe?</h2>
+      <p class="sub">Fair question for any app you download. Here's exactly what RedTV does and doesn't do.</p>
+      <div class="safe">
+        <div class="card"><h3>It never sees your password</h3><p>To sign in, RedTV shows a code. You enter it on Google's own website (youtube.com/activate), in your browser or on your phone, and sign in there. RedTV only ever gets permission to use YouTube, the same way a smart TV does.</p></div>
+        <div class="card"><h3>No tracking</h3><p>RedTV has no analytics, no ads and no crash reporting. It doesn't send anything about you anywhere.</p></div>
+        <div class="card"><h3>It only talks to what it needs</h3><p>YouTube, to show and play videos. GitHub, to check for and download updates, and for two small files the YouTube engine needs from the open-source SmartTube and yt-dlp projects. And the community services SponsorBlock, Return YouTube Dislike and DeArrow (DeArrow only if you turn it on).</p></div>
+        <div class="card"><h3>Your data stays on your PC</h3><p>Your settings and sign-in are kept in <code>%APPDATA%\RedTV</code> on your computer. Updates don't touch them. Uninstalling RedTV is done from Windows' Settings, like any app.</p></div>
+        <div class="card"><h3>Built on SmartTube</h3><p>RedTV's YouTube engine comes from <a href="https://github.com/yuliskov/SmartTube">SmartTube</a>, a well-known open-source YouTube app for Android TV.</p></div>
+        <div class="card"><h3>Check your download</h3><p>Every installer on the <a href="https://github.com/afdude08/RedTV-releases/releases">Releases page</a> comes straight from this project, and GitHub shows its SHA-256 fingerprint, so you can check the file you got is the one that was published.</p></div>
+      </div>
+      <p class="small" style="margin-top:22px">One honest caveat: the installer isn't signed with a paid code-signing certificate, so Windows shows a warning the first time. That's what the next step is about.</p>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap startup">
+      <div>
+        <h2>Install</h2>
+        <ol class="steps">
+          <li>Go to the <a href="https://github.com/afdude08/RedTV-releases/releases/latest">latest release</a> and download the <b>RedTV-x.y.z.msi</b> file.</li>
+          <li>Open it. If Windows says <b>"Windows protected your PC"</b>, click <b>More info</b>, then <b>Run anyway</b>. (Windows says this about installers from small developers that haven't bought a signing certificate.)</li>
+          <li>Open <b>RedTV</b> from the Start menu. You'll see the start-up screen while it checks for updates.</li>
+          <li>To see your subscriptions and history, click <b>Account</b> on the left and sign in with the code it shows.</li>
+        </ol>
+        <p class="small">Needs 64-bit Windows 10 or 11. Nothing else to install.</p>
+      </div>
+      <div><img src="assets/splash.png" alt="RedTV's start-up screen: the logo, the version, and 'You're up to date. Starting…'" width="460"></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details><summary>Is RedTV free?</summary><p>Yes, completely. No ads, no subscription, nothing to buy.</p></details>
+      <details><summary>Is it made by YouTube or Google?</summary><p>No. RedTV is an independent app. It isn't made, endorsed or supported by YouTube or Google.</p></details>
+      <details><summary>Do I have to sign in?</summary><p>No. You can search and watch without an account. Signing in adds your subscriptions, history, playlists and likes.</p></details>
+      <details><summary>Will an update sign me out?</summary><p>No. Updates replace the program only; your sign-in and settings stay where they are.</p></details>
+      <details><summary>Why does Windows warn about the installer?</summary><p>Windows SmartScreen warns about any installer that isn't signed with a paid certificate and hasn't been downloaded by many people yet. It isn't a sign of a problem with the file; you can check the file's fingerprint on the Releases page.</p></details>
+      <details><summary>How do I uninstall it?</summary><p>Open Windows Settings, then Apps, then Installed apps, find RedTV, and choose Uninstall. To remove your settings and sign-in too, delete the <code>%APPDATA%\RedTV</code> folder.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>RedTV is built on <a href="https://github.com/yuliskov/SmartTube">SmartTube</a> and its engine <a href="https://github.com/yuliskov/MediaServiceCore">MediaServiceCore</a>, copyright © 2020-present yuliskov, used under the MIT License. Video playback by <a href="https://mpv.io">mpv</a> and <a href="https://ffmpeg.org">FFmpeg</a>. Sponsor skipping by <a href="https://sponsor.ajay.app">SponsorBlock</a>, dislike counts by <a href="https://returnyoutubedislike.com">Return YouTube Dislike</a>, titles and thumbnails by <a href="https://dearrow.ajay.app">DeArrow</a>.</p>
+    <p>YouTube is a trademark of Google LLC. RedTV is not affiliated with YouTube or Google. The screenshots show <a href="https://www.youtube.com/watch?v=WhWc3b3KhnY">Spring</a>, an open movie by Blender Studio (CC BY 4.0), and videos as YouTube suggested them at the time.</p>
+    <p><a href="https://github.com/afdude08/RedTV-releases/releases">All releases</a></p>
+  </div>
+</footer>
+</body>
+</html>
